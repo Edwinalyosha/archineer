@@ -19,9 +19,38 @@ It is served via an **Nginx Docker container**, reverse-proxied by **Caddy** whi
 | OS | Ubuntu 24.04 |
 | Container runtime | Docker |
 | Reverse proxy | Caddy (running in Docker) |
-| Domain | archineerug.com |
+| Server | srv1125056, IP 72.60.123.215 (shared with other hive projects) |
+| Caddy container | `caddy` (`caddy:2-alpine`), part of the n8n compose project at `/root/docker/n8n/` |
+| Caddyfile on host | `/root/docker/n8n/Caddyfile` → `/etc/caddy/Caddyfile` in the container (**single-file bind mount**) |
+| Site container | `archineer` (`nginx:alpine`) on `shared-network`. To find its folder on the host: `docker inspect archineer --format '{{range .Mounts}}{{.Source}}{{"\n"}}{{end}}'` |
+| Domain | archineerug.com (`www` A record → 72.60.123.215, redirected to the apex) |
 | GitHub repo | https://github.com/Edwinalyosha/archineer.git |
 | Site type | Static HTML — no build step required |
+
+Sources: ANZE `crm/SERVER_MAP.md` and ABRG `memory/solutions-log.md` (SOL-001), confirmed 2026-11-30.
+
+> The `/var/www/archineer` paths in Steps 1–7 come from the original brief. Before you use them, check them
+> against the `docker inspect` command above.
+
+---
+
+## Changing the Caddyfile safely (read before any Caddy edit)
+
+The Caddyfile is a single-file bind mount. An editor that **replaces** the file (vim, `sed -i`, `caddy fmt --overwrite`)
+leaves the container reading the old copy, so your edit never takes effect. This happened on 2026-11-30.
+
+1. Check the container sees the host file. Continue only if this prints `SAME_FILE`:
+   `docker exec caddy cat /etc/caddy/Caddyfile | cmp - /root/docker/n8n/Caddyfile && echo SAME_FILE`
+   (The `docker exec caddy` part is needed: `/etc/caddy/Caddyfile` does not exist on the host.)
+   If it does not print `SAME_FILE`, run `cd /root/docker/n8n && docker compose restart caddy`. This briefly takes
+   every site on the server offline.
+2. Back up: `cp /root/docker/n8n/Caddyfile /root/backups/Caddyfile-$(date +%F-%H%M)`
+3. Append with `cat >> /root/docker/n8n/Caddyfile <<'EOF' … EOF`. This writes into the file without replacing it.
+4. Confirm: `docker exec caddy grep -n "<new host>" /etc/caddy/Caddyfile` must print a line number.
+5. `docker exec caddy caddy validate --config /etc/caddy/Caddyfile`. **If it fails, do not reload.**
+6. `docker exec caddy caddy reload --config /etc/caddy/Caddyfile`
+
+The `basicauth is deprecated` and `input is not formatted` warnings come from other projects' blocks. Leave them alone.
 
 ---
 
@@ -40,7 +69,7 @@ docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Ports}}" | grep -i caddy
 docker network ls
 
 # 4. Find where the Caddyfile lives on the host
-docker inspect <caddy-container-name> | grep -A5 "Mounts"
+docker inspect caddy | grep -A5 "Mounts"
 # Look for a bind mount pointing to a Caddyfile or /etc/caddy directory
 ```
 
@@ -162,14 +191,14 @@ archineerug.com {
 After editing the Caddyfile, reload Caddy **without restarting it** (safe for other sites):
 
 ```bash
-docker exec <caddy-container-name> caddy reload --config /etc/caddy/Caddyfile
+docker exec caddy caddy reload --config /etc/caddy/Caddyfile
 ```
 
 If that fails (config path differs), try:
 ```bash
-docker exec <caddy-container-name> caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
+docker exec caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
 # or
-docker kill --signal=USR1 <caddy-container-name>
+docker kill --signal=USR1 caddy
 ```
 
 ---
@@ -178,7 +207,7 @@ docker kill --signal=USR1 <caddy-container-name>
 
 ```bash
 # 1. Check Caddy picked up the new config with no errors
-docker logs <caddy-container-name> --tail 20
+docker logs caddy --tail 20
 
 # 2. Test HTTP → HTTPS redirect (should 301)
 curl -I http://archineerug.com
@@ -234,7 +263,7 @@ cd /var/www/archineer
 docker compose down
 
 # Remove the archineerug.com block from the Caddyfile, then reload Caddy
-docker exec <caddy-container-name> caddy reload --config /etc/caddy/Caddyfile
+docker exec caddy caddy reload --config /etc/caddy/Caddyfile
 ```
 
 This leaves all other apps untouched.
@@ -293,7 +322,7 @@ www.archineerug.com {
 Before reloading: check the `www` DNS record (A, or CNAME to archineerug.com) points at this VPS, otherwise Caddy
 cannot get a certificate for `www` and the TLS error stays.
 
-Reload Caddy as in Step 5, then verify:
+Make these edits with the safe procedure in "Changing the Caddyfile safely" near the top of this file (append with `>>`, never vim or `sed -i`). Validate, reload, then verify. Done and verified live on 2026-11-30.
 
 ```bash
 curl -sI https://archineerug.com/index.html | grep -iE '^(HTTP|location)'      # 301 -> /
