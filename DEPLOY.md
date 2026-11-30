@@ -263,3 +263,43 @@ archineer/
 ```
 
 No build step. No npm. No compilation. Nginx serves these files as-is.
+
+---
+
+## Step 8 — SEO redirects (added 2026-11-30, RANK site audit)
+
+Two redirects, both done in Caddy (the nginx container keeps its default config). Replace the `archineerug.com`
+block from Step 5 with this, and add the `www` block next to it:
+
+```
+archineerug.com {
+    # One home URL: /index.html -> / (nginx still serves index.html for / internally, so no loop)
+    redir /index.html / 301
+
+    reverse_proxy archineer:80
+    encode gzip
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+}
+
+www.archineerug.com {
+    redir https://archineerug.com{uri} 308
+}
+```
+
+Before reloading: check the `www` DNS record (A, or CNAME to archineerug.com) points at this VPS, otherwise Caddy
+cannot get a certificate for `www` and the TLS error stays.
+
+Reload Caddy as in Step 5, then verify:
+
+```bash
+curl -sI https://archineerug.com/index.html | grep -iE '^(HTTP|location)'      # 301 -> /
+curl -sI https://www.archineerug.com/about.html | grep -iE '^(HTTP|location)'  # 308 -> https://archineerug.com/about.html
+curl -s https://archineerug.com/robots.txt                                      # robots file, not the 404 page
+curl -s https://archineerug.com/sitemap.xml | head -3                           # XML, not the 404 page
+```
+
+Then re-run the audit: `node "C:\Users\edwin\.claude\skills\seo-audit\seo-audit.mjs" archineerug.com --out <folder>`
