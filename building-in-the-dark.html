@@ -152,66 +152,55 @@
 <!-- ARTICLE CONTENT -->
 <section class="pb-32">
   <div class="max-w-3xl mx-auto px-6 prose text-gray-300">
-
-    <p>
-          </p>
-
     <h2 class="text-2xl font-display font-bold text-white">
       A House with No Shadows
     </h2>
 
-    <p>
-      We do not question the roof above our heads.
+    <p>We do not question the roof above our heads.</p>
 
-We do not critique the corridor we walk through ten times before noon, the boda stage shade we shelter under when the clouds gather, or the dusty church we attend every Sunday.
+    <p>We do not critique the corridor we walk through ten times before noon, the boda stage shade we shelter under when the clouds gather, or the dusty church we attend every Sunday.</p>
 
-Architecture is everywhere, yet nowhere in our public conversation. It is as present as air, but just as invisible — until it fails.
+    <p>Architecture is everywhere, yet nowhere in our public conversation. It is as present as air, but just as invisible — until it fails.</p>
 
-Unlike music or literature, architecture is not visited. It is lived. Slept in. Mourned in. Voted under.
+    <p>Unlike music or literature, architecture is not visited. It is lived. Slept in. Mourned in. Voted under.</p>
 
-We do not experience buildings for two hours and leave with an opinion. We marry inside them. We give birth in them. We grow numb inside them. And for that very reason — we rarely critique them.
+    <p>We do not experience buildings for two hours and leave with an opinion. We marry inside them. We give birth in them. We grow numb inside them. And for that very reason — we rarely critique them.</p>
 
-Not because we shouldn’t.
+    <p>Not because we shouldn’t.</p>
 
-But because we often can’t.
-    </p>
+    <p>But because we often can’t.</p>
 
     <blockquote>
       “Unlike music or literature, architecture is not visited. It is lived. Slept in. Mourned in. Voted under..”
     </blockquote>
 
     <h2 class="text-2xl font-display font-bold text-white">
-<h2 class="text-2xl font-display font-bold text-white">
       “Who Paid for This?”: The Owner’s Invisible Hand
     </h2>
 
-    <p>
-      Critiquing a building is not like critiquing a song or a book. Because when you say “This doesn’t work,” someone somewhere hears,“Are you saying I wasted my money?”
+    <p>Critiquing a building is not like critiquing a song or a book. Because when you say “This doesn’t work,” someone somewhere hears,“Are you saying I wasted my money?”</p>
 
-Or worse, “Are you saying I lack taste?”
+    <p>Or worse, “Are you saying I lack taste?”</p>
 
-You walk into a new shopping mall in Kampala. There are escalators that don’t work. Shops that never opened. Tiles that glisten but halls that echo emptiness.
+    <p>You walk into a new shopping mall in Kampala. There are escalators that don’t work. Shops that never opened. Tiles that glisten but halls that echo emptiness.</p>
 
-You want to say: “This place feels unfinished.”
+    <p>You want to say: “This place feels unfinished.”</p>
 
-But you stop.
+    <p>But you stop.</p>
 
-Because you weren’t there when the funding stalled.
+    <p>Because you weren’t there when the funding stalled.</p>
 
-You didn’t see the developer battle with URA, or wait six months for an inspection certificate, or agree to cheaper finishes because the Chinese loan came late.
+    <p>You didn’t see the developer battle with URA, or wait six months for an inspection certificate, or agree to cheaper finishes because the Chinese loan came late.</p>
 
-You critique a building from the outside — but it was born on the inside.
+    <p>You critique a building from the outside — but it was born on the inside.</p>
 
-In Uganda, especially, every building is a battle. A compromise. A personal journey.
+    <p>In Uganda, especially, every building is a battle. A compromise. A personal journey.</p>
 
-The man who built his Bugolobi apartment block may have wanted timber eaves, open stairwells, and clay tiles — but ended up with paint and plaster because the rent market demanded it.
+    <p>The man who built his Bugolobi apartment block may have wanted timber eaves, open stairwells, and clay tiles — but ended up with paint and plaster because the rent market demanded it.</p>
 
-So when you say, “It looks bland,” you may unknowingly be critiquing survival.
+    <p>So when you say, “It looks bland,” you may unknowingly be critiquing survival.</p>
 
-And how dare you critique survival?
-    </p>
-
-    </h2>
+    <p>And how dare you critique survival?</p>
 
   </div>
 </section>
@@ -234,6 +223,9 @@ And how dare you critique survival?
   const menuBtn = document.getElementById("menu-btn");
   const mobileMenu = document.getElementById("mobile-menu");
   menuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+  mobileMenu.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", () => mobileMenu.classList.add("hidden"))
+  );
 </script>
 <script>
   window.AureaChatConfig = {
