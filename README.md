@@ -40,13 +40,12 @@ These changes come from RANK's site audit:
 
 - The article `building-in-the-dark.html` stops partway through (the byline says 6 min read). The rest of the text
   has to come from its author.
-- The 24 gallery photos on `projects.html` all have the alt text "Site photo".
 - No contact form, no lightbox on project images, no WhatsApp link.
 - Not done yet: one page per service (waits for the owner interview), Google Business Profile, and a speed check
   (the hero video is the likely cost).
 
 Phase 1 bug fixes finished 2026-12-01: blog card links, article HTML, mobile menu closes on tap on every page,
-dead "Load More" button removed, named author on the article, Instagram link, alt text on the blog images. The
+dead "Load More" button removed, named author on the article, Instagram link, alt text on the blog images and all 24 gallery photos. The
 gallery placeholder and the "residencial" typo had already gone in an earlier rebuild. Search Console is set up
 and the sitemap is submitted.
 
