@@ -136,17 +136,19 @@
                     <span>By S.M. Mbuga</span>
                 </div>
                 <h3 class="text-2xl font-display font-bold text-white mb-4 group-hover:text-accent transition-colors">
-                    BUILDING IN THE DARK: 
+                    <a href="building-in-the-dark.html">BUILDING IN THE DARK:</a>
                 </h3>
                 <p class="text-gray-400 text-sm leading-relaxed mb-8 flex-grow">
-                    Why Architecture Eludes Critique <a href="building-in-the-dark.html">
+                    Why Architecture Eludes Critique
                 </p>
-                <a href="#" class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-white uppercase hover:text-accent transition-colors mt-auto">
-                    Read Article <a href="building-in-the-dark.html">
+                <a href="building-in-the-dark.html" class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-white uppercase hover:text-accent transition-colors mt-auto">
+                    Read Article
                     <span class="text-accent">→</span>
                 </a>
             </div>
-           </div>
+        </article>
+
+    </div>
 
     <div class="mt-20 text-center">
         <button class="border border-white/20 text-white px-10 py-4 text-sm tracking-widest uppercase font-bold hover:bg-accent hover:border-accent transition-all duration-300">
@@ -172,6 +174,9 @@
   const menuBtn = document.getElementById("menu-btn");
   const mobileMenu = document.getElementById("mobile-menu");
   menuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+  mobileMenu.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", () => mobileMenu.classList.add("hidden"))
+  );
 </script>
 <script>
   window.AureaChatConfig = {
