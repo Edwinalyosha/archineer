@@ -38,19 +38,22 @@ These changes come from RANK's site audit:
 
 ## What doesn't work yet
 
-- Blog: card links are broken and the hamburger menu is missing on `blog.html`. The article's HTML is broken and
-  its text stops partway through.
-- Home page: an "Add Image" placeholder shows in the gallery, and the Instagram link goes nowhere.
-- The mobile menu doesn't close when a link is tapped.
-- "residencial" typo in some project descriptions.
-- No contact form, no lightbox on project images.
-- Not done yet: one page per service, a WhatsApp link, Google Search Console, Google Business Profile, and a speed
-  check (the hero video is the likely cost).
+- The article `building-in-the-dark.html` stops partway through (the byline says 6 min read). The rest of the text
+  has to come from its author.
+- The 24 gallery photos on `projects.html` all have the alt text "Site photo".
+- No contact form, no lightbox on project images, no WhatsApp link.
+- Not done yet: one page per service (waits for the owner interview), Google Business Profile, and a speed check
+  (the hero video is the likely cost).
+
+Phase 1 bug fixes finished 2026-12-01: blog card links, article HTML, mobile menu closes on tap on every page,
+dead "Load More" button removed, named author on the article, Instagram link, alt text on the blog images. The
+gallery placeholder and the "residencial" typo had already gone in an earlier rebuild. Search Console is set up
+and the sitemap is submitted.
 
 The full list with details is in [memory/problems.md](memory/problems.md).
 
 ## What's next
 
-1. On the server, run `git pull`, reload Caddy with the Step 8 Caddyfile, then run the checks in DEPLOY.md.
-2. Phase 1 bug fixes, starting with the blog page.
-3. Pages for each service, once the owner has supplied the facts. RANK's articles will feed the blog later.
+1. Get the rest of "Building in the Dark" from its author.
+2. Phase 2: one page per service, once the owner has supplied the facts. RANK's articles will feed the blog later.
+3. Google Business Profile for the Kampala office, and a speed check of the home page.
